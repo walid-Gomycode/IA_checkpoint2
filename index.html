@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- ...existing code... -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Améliorations: chargement police + hint dark/light -->
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <!-- ...existing code... -->
+  <title>Galerie de Produits</title>
+  <style>
+    /* ====== Styles généraux ====== */
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #222;
+      --card-bg: #f5f5f5;
+      --primary: #007bff;
+      --primary-hover: #0056b3;
+      --muted-text: #555;
+      --ring: 3px solid #007bff;
+    }
+
+    body.dark {
+      --bg-color: #1e1e1e;
+      --text-color: #f9f9f9;
+      --card-bg: #2c2c2c;
+      --muted-text: #c9c9c9;
+      --ring: 3px solid #66a3ff;
+    }
+
+    /* Respecte le thème système si aucun choix utilisateur n'est stocké */
+    @media (prefers-color-scheme: dark) {
+      body:not(.light):not(.dark) {
+        background-color: #1e1e1e;
+        color: #f9f9f9;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 30px;
+      animation: fadeIn 1s ease;
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 40px;
+      max-width: 1200px;
+      margin-inline: auto;
+      animation: fadeIn 1.5s ease;
+    }
+
+    /* ====== Cartes produits ====== */
+    .card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      width: 280px;
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      animation: fadeIn 1s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      margin: 15px 0 10px;
+      font-weight: 600;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--muted-text);
+      line-height: 1.5;
+    }
+
+    /* ====== Bouton de thème ====== */
+    .theme-toggle {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: var(--primary);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.1s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .theme-toggle:hover { background: var(--primary-hover); }
+    .theme-toggle:active { transform: translateY(1px); }
+    .theme-toggle:focus-visible {
+      outline: var(--ring);
+      outline-offset: 3px;
+    }
+
+    /* ====== Animation fade-in ====== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Accessibilité: réduire les animations si demandé */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ...existing code... -->
+  <!-- Accessibilité: aria-pressed reflète l'état -->
+  <button class="theme-toggle" aria-pressed="false">🌞 Mode clair / 🌙 Mode sombre</button>
+
+  <h1>🛍️ Galerie de Produits</h1>
+
+  <div class="gallery">
+    <div class="card">
+      <!-- Performances: dimensions + lazy loading -->
+      <img
+        src="https://picsum.photos/300/200?random=1"
+        alt="Montre élégante"
+        width="300" height="200"
+        loading="lazy" decoding="async">
+      <h3>Montre Élégante</h3>
+      <p>Design raffiné et bracelet en cuir véritable.</p>
+    </div>
+
+    <div class="card">
+      <img
+        src="https://picsum.photos/300/200?random=2"
+        alt="Sac à main"
+        width="300" height="200"
+        loading="lazy" decoding="async">
+      <h3>Sac à Main Chic</h3>
+      <p>Parfait pour un look à la fois moderne et pratique.</p>
+    </div>
+
+    <div class="card">
+      <img
+        src="https://picsum.photos/300/200?random=3"
+        alt="Lunettes de soleil"
+        width="300" height="200"
+        loading="lazy" decoding="async">
+      <h3>Lunettes de Soleil</h3>
+      <p>Protection UV et style tendance assurés.</p>
+    </div>
+  </div>
+
+  <script>
+    // ====== Thème: persistance + respect du système, sans changer le bouton ======
+    const btn = document.querySelector('.theme-toggle');
+
+    // Applique l'état au DOM + aria
+    function applyTheme(isDark, persist = false) {
+      document.body.classList.toggle('dark', isDark);
+      document.body.classList.toggle('light', !isDark);
+      btn.setAttribute('aria-pressed', String(isDark));
+      if (persist) {
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      }
+    }
+
+    // Initialisation: charge depuis localStorage sinon suit le système
+    (function initTheme() {
+      const saved = localStorage.getItem('theme');
+      const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const useDark = saved ? saved === 'dark' : systemPrefersDark;
+      applyTheme(useDark, false);
+    })();
+
+    // Bascule au clic (fonctionnalité existante conservée)
+    btn.addEventListener('click', () => {
+      const isDark = !document.body.classList.contains('dark');
+      applyTheme(isDark, true);
+    });
+
+    // Met à jour si l'utilisateur change le thème système et qu'aucun choix n'est sauvegardé
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      mq.addEventListener?.('change', (e) => {
+        if (!localStorage.getItem('theme')) {
+          applyTheme(e.matches, false);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
